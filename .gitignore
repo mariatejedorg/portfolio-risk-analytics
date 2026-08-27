@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+.certs/
+data/prices.csv
+data/sectores.csv
