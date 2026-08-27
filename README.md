@@ -1,51 +1,51 @@
-# 📁 Proyecto 5 — Portfolio Risk Analytics (capstone)
+# 📁 Portfolio Risk Analytics (Capstone)
 
-> El cierre del portfolio: une los Proyectos 1-3 en un análisis de cartera completo, empaquetado como si fuera una entrega a cliente — el día a día real de un Quant Analyst (Sales).
+> The portfolio's closing project: brings together Market Data Analytics, Momentum Backtest and Monte Carlo Price Simulator into a complete portfolio analysis, packaged as if it were a client deliverable — the real day-to-day of a Quantitative Analyst (Sales).
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![NumPy](https://img.shields.io/badge/NumPy%2FSciPy-riesgo-013243?logo=numpy&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy%2FSciPy-risk-013243?logo=numpy&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-dashboard-3F4F75?logo=plotly&logoColor=white)
-![pptx](https://img.shields.io/badge/python--pptx-presentaci%C3%B3n-B7472A?logo=microsoftpowerpoint&logoColor=white)
+![pptx](https://img.shields.io/badge/python--pptx-presentation-B7472A?logo=microsoftpowerpoint&logoColor=white)
 
 ---
 
-## Qué hace
+## What it does
 
-Analiza el riesgo de una cartera de 8 activos europeos (igual ponderada) frente al IBEX 35: **beta**, **Value at Risk (VaR)** histórico y paramétrico al 95%, **Sharpe Ratio** y **exposición/concentración** por activo y por sector. El entregable final no es solo un dashboard — es una **presentación de 6 diapositivas en lenguaje de cliente**, generada automáticamente con `python-pptx`, que es el artefacto más parecido al trabajo real de la vacante de referencia.
+Analyzes the risk of an 8-asset, equal-weighted European portfolio against the IBEX 35: **beta**, historical and parametric **Value at Risk (VaR)** at 95%, **Sharpe Ratio**, and **exposure/concentration** by asset and by sector. The final deliverable isn't just a dashboard — it's a **6-slide, client-facing presentation**, auto-generated with `python-pptx`, which is the artifact closest to the actual day-to-day work of the reference job posting.
 
-## Vista previa
+## Preview
 
-| Composición | Evolución del VaR | Cartera vs. benchmark |
+| Composition | VaR evolution | Portfolio vs. benchmark |
 |---|---|---|
-| ![Composición](outputs/composicion_cartera.png) | ![VaR](outputs/evolucion_var.png) | ![Cartera vs benchmark](outputs/cartera_vs_benchmark.png) |
+| ![Composition](outputs/composicion_cartera.png) | ![VaR](outputs/evolucion_var.png) | ![Portfolio vs benchmark](outputs/cartera_vs_benchmark.png) |
 
-- Dashboard interactivo completo: [`outputs/dashboard.html`](outputs/dashboard.html) (doble clic, no necesita servidor)
-- Presentación de cliente: [`outputs/presentacion_portfolio_risk.pptx`](outputs/presentacion_portfolio_risk.pptx) (6 diapositivas)
+- Full interactive dashboard: [`outputs/dashboard.html`](outputs/dashboard.html) (double-click to open, no server required)
+- Client presentation: [`outputs/presentacion_portfolio_risk.pptx`](outputs/presentacion_portfolio_risk.pptx) (6 slides)
 
-## Estructura del proyecto
+## Project structure
 
 ```
-proyecto-5-portfolio-risk-analytics/
+portfolio-risk-analytics/
 ├── README.md
 ├── requirements.txt
 ├── config/
-│   └── portfolio.py       <- activos + pesos, benchmark, capital inicial, nivel de confianza VaR
-├── data/                  <- caché de precios y sectores descargados
-├── notebooks/             <- exploración en Jupyter
+│   └── portfolio.py       <- holdings + weights, benchmark, initial capital, VaR confidence level
+├── data/                  <- cached downloaded prices and sectors
+├── notebooks/             <- Jupyter exploration
 ├── src/
-│   ├── data.py               <- descarga precios (cartera + benchmark) y sectores
-│   ├── portfolio.py           <- retorno ponderado de cartera, exposición por activo/sector
-│   ├── risk.py                  <- beta, VaR histórico/paramétrico, Sharpe, VaR rolling
-│   ├── visualize.py              <- gráficos estáticos (matplotlib), reutilizados en la presentación
-│   ├── dashboard.py               <- dashboard interactivo (Plotly) -> outputs/dashboard.html
-│   ├── presentation.py             <- genera la presentación .pptx de 6 diapositivas
-│   └── main.py                       <- orquesta el pipeline completo
-└── outputs/               <- gráficos, dashboard y presentación generados
+│   ├── data.py               <- downloads prices (portfolio + benchmark) and sectors
+│   ├── portfolio.py           <- weighted portfolio return, exposure by asset/sector
+│   ├── risk.py                  <- beta, historical/parametric VaR, Sharpe, rolling VaR
+│   ├── visualize.py              <- static charts (matplotlib), reused in the presentation
+│   ├── dashboard.py               <- interactive dashboard (Plotly) -> outputs/dashboard.html
+│   ├── presentation.py             <- generates the 6-slide .pptx presentation
+│   └── main.py                       <- orchestrates the full pipeline
+└── outputs/               <- generated charts, dashboard and presentation
 ```
 
-## La cartera
+## The portfolio
 
-| Activo | Peso | Sector |
+| Holding | Weight | Sector |
 |---|---|---|
 | Banco Santander | 12.5% | Financial Services |
 | Inditex | 12.5% | Consumer Cyclical |
@@ -56,53 +56,53 @@ proyecto-5-portfolio-risk-analytics/
 | LVMH | 12.5% | Consumer Cyclical |
 | Airbus | 12.5% | Industrials |
 
-Los mismos 8 activos individuales usados en el Proyecto 1, igual ponderados a propósito: el foco de este proyecto es la **metodología de riesgo**, no la selección o convicción sobre los activos. Benchmark: IBEX 35 (mismo activo de referencia que P2/P3).
+The same 8 individual holdings used in [Market Data Analytics](https://github.com/mariatejedorg/market-data-analytics), equal-weighted on purpose: the focus of this project is the **risk methodology**, not asset selection or conviction. Benchmark: IBEX 35 (the same reference asset used in Momentum Backtest and Monte Carlo Price Simulator).
 
-## Cómo ejecutarlo
+## How to run it
 
 ```bash
 python -m venv venv
-source venv/bin/activate  # en Windows: venv\Scripts\activate
+source venv/bin/activate  # on Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python src/main.py
 ```
 
-Al terminar, la consola imprime la composición, la exposición por sector y las métricas de riesgo, y se generan en `outputs/`: 3 gráficos PNG, `dashboard.html` y `presentacion_portfolio_risk.pptx`.
+On completion, the console prints the composition, sector exposure and risk metrics, and the following are generated in `outputs/`: 3 PNG charts, `dashboard.html` and `presentacion_portfolio_risk.pptx`.
 
-### Nota sobre certificados SSL
-Mismo mecanismo que en los Proyectos 1-4: si `yfinance` falla con `CERTIFICATE_VERIFY_FAILED` (típico con antivirus que inspeccionan el tráfico HTTPS, p. ej. Norton), `src/data.py` usa automáticamente un bundle de certificados local en `.certs/cacert.pem` si existe.
+### A note on SSL certificates
+Same mechanism as in the other projects in this portfolio: if `yfinance` fails with `CERTIFICATE_VERIFY_FAILED` (typical with antivirus software that inspects HTTPS traffic, e.g. Norton), `src/data.py` automatically uses a local certificate bundle at `.certs/cacert.pem` if present.
 
-## Metodología de las métricas de riesgo
+## Risk metrics methodology
 
-| Métrica | Fórmula | Qué responde |
+| Metric | Formula | What it answers |
 |---|---|---|
-| Beta | `cov(r_cartera, r_benchmark) / var(r_benchmark)` | ¿Cuánto se mueve la cartera por cada 1% que se mueve el mercado? |
-| VaR histórico (95%) | percentil 5 de la distribución empírica de retornos diarios | En el peor 5% de los días reales, ¿cuánto se perdió en un día? |
-| VaR paramétrico (95%) | `-(μ - z·σ)`, z = 1.645, asume retornos ~ N(μ,σ) | Misma pregunta, bajo el supuesto de normalidad |
-| Sharpe Ratio | `(rentabilidad anualizada - rf) / volatilidad anualizada` | Rentabilidad obtenida por unidad de riesgo asumida |
-| VaR rolling | VaR histórico recalculado cada 60 sesiones | ¿Cómo cambia el riesgo estimado en el tiempo? |
+| Beta | `cov(r_portfolio, r_benchmark) / var(r_benchmark)` | How much does the portfolio move for every 1% the market moves? |
+| Historical VaR (95%) | 5th percentile of the empirical distribution of daily returns | In the worst 5% of real trading days, how much was lost in a single day? |
+| Parametric VaR (95%) | `-(μ - z·σ)`, z = 1.645, assumes returns ~ N(μ,σ) | Same question, under the normality assumption |
+| Sharpe Ratio | `(annualized return - rf) / annualized volatility` | Return earned per unit of risk taken |
+| Rolling VaR | Historical VaR recomputed every 60 sessions | How does estimated risk change over time? |
 
-## Resultados
-_(sobre los últimos ~3 años de datos, a fecha de ejecución)_
+## Results
+_(over the last ~3 years of data, as of the run date)_
 
-| Métrica | Cartera | Benchmark (IBEX 35) |
+| Metric | Portfolio | Benchmark (IBEX 35) |
 |---|---|---|
-| Rentabilidad anualizada | +25.2% | +27.6% |
-| Volatilidad anualizada | 15.5% | — |
+| Annualized return | +25.2% | +27.6% |
+| Annualized volatility | 15.5% | — |
 | Beta | 0.81 | 1.00 |
 | Sharpe Ratio | 1.63 | 1.82 |
-| VaR histórico (95%) | 1.53% diario | — |
-| VaR paramétrico (95%) | 1.51% diario | — |
+| Historical VaR (95%) | 1.53% daily | — |
+| Parametric VaR (95%) | 1.51% daily | — |
 
-## Conclusiones clave
+## Key findings
 
-- La cartera obtuvo una rentabilidad anualizada del +25.2%, ligeramente por debajo del +27.6% del benchmark — coherente con su **beta de 0.81**: al ser menos sensible que el índice, participa algo menos de las subidas (y, simétricamente, amortiguaría más las caídas).
-- El VaR histórico (1.53%) y el paramétrico (1.51%) son casi idénticos, lo que indica que la distribución real de retornos de la cartera se parece razonablemente a una normal en este periodo — no siempre es así, y es un supuesto que hay que verificar, no dar por hecho.
-- La cartera concentra el 50% del peso en solo dos sectores (Tecnología y Consumo Cíclico), a pesar de estar "diversificada" en 8 activos distintos — ilustra un punto clave para la entrevista: diversificar por número de activos no es lo mismo que diversificar por exposición sectorial real.
-- El Sharpe Ratio de la cartera (1.63) es inferior al del benchmark (1.82): en este periodo concreto, el índice ofreció mejor rentabilidad ajustada al riesgo que la cesta activa — un resultado honesto, no maquillado, coherente con la conclusión ya observada en el Proyecto 2 (superar al mercado de forma sistemática es difícil).
+- The portfolio returned +25.2% annualized, slightly below the benchmark's +27.6% — consistent with its **beta of 0.81**: being less sensitive than the index, it captures somewhat less of the upside (and, symmetrically, would cushion more of the downside).
+- The historical VaR (1.53%) and the parametric VaR (1.51%) are nearly identical, indicating that the portfolio's actual return distribution reasonably resembles a normal distribution over this period — this isn't always the case, and it's an assumption to verify, not take for granted.
+- The portfolio concentrates 50% of its weight in just two sectors (Technology and Consumer Cyclical), despite being "diversified" across 8 different holdings — a key point worth making in an interview: diversifying by number of assets is not the same as diversifying by actual sector exposure.
+- The portfolio's Sharpe Ratio (1.63) is lower than the benchmark's (1.82): over this specific period, the index delivered better risk-adjusted return than the active basket — an honest, unpolished result, consistent with the finding already observed in Momentum Backtest (consistently beating the market is hard).
 
-## Conceptos para poder explicar en entrevista
+## Concepts to be able to explain in an interview
 
-- **Qué mide el VaR y sus limitaciones**: no captura eventos de cola (lo que pasa el 5% peor de las veces, más allá del propio umbral) ni garantiza que el futuro se parezca al pasado usado para estimarlo.
-- **Qué es la beta de una cartera** y por qué una beta < 1 no significa "menos riesgo" en términos absolutos, solo menor sensibilidad al movimiento del mercado de referencia.
-- **Cómo se combina el riesgo de activos individuales en riesgo de cartera**: no es una simple suma ponderada de volatilidades individuales — las correlaciones entre activos (ver Proyecto 1) determinan cuánto se cancela o se amplifica el riesgo conjunto.
+- **What VaR measures and its limitations**: it doesn't capture tail events (what happens in the worst 5% of cases, beyond the threshold itself) and doesn't guarantee the future will resemble the past used to estimate it.
+- **What portfolio beta is**, and why a beta below 1 doesn't mean "less risk" in absolute terms — only lower sensitivity to the reference market's movement.
+- **How individual-asset risk combines into portfolio risk**: it isn't a simple weighted sum of individual volatilities — correlations between assets (see Market Data Analytics) determine how much combined risk cancels out or amplifies.
