@@ -161,7 +161,10 @@ def build_dashboard(
   .tiles {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 0 0 28px; }}
   .tile {{ background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }}
   .tile-label {{ font-size: 0.72rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.04em; }}
-  .tile-value {{ font-size: 1.55rem; font-weight: 700; color: var(--ink-primary); margin: 6px 0 2px; }}
+  .tile-value {{
+    font-size: 1.55rem; font-weight: 700; color: var(--ink-primary); margin: 6px 0 2px;
+    overflow-wrap: break-word;
+  }}
   .tile-sublabel {{ font-size: 0.8rem; color: var(--ink-secondary); }}
 
   .card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 22px; }}
