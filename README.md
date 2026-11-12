@@ -6,6 +6,7 @@
 ![NumPy](https://img.shields.io/badge/NumPy%2FSciPy-risk-013243?logo=numpy&logoColor=white)
 ![Plotly](https://img.shields.io/badge/Plotly-dashboard-3F4F75?logo=plotly&logoColor=white)
 ![pptx](https://img.shields.io/badge/python--pptx-presentation-B7472A?logo=microsoftpowerpoint&logoColor=white)
+![tests](https://github.com/mariatejedorg/portfolio-risk-analytics/actions/workflows/tests.yml/badge.svg)
 
 ---
 
@@ -71,6 +72,15 @@ On completion, the console prints the composition, sector exposure and risk metr
 
 ### A note on SSL certificates
 Same mechanism as in the other projects in this portfolio: if `yfinance` fails with `CERTIFICATE_VERIFY_FAILED` (typical with antivirus software that inspects HTTPS traffic, e.g. Norton), `src/data.py` automatically uses a local certificate bundle at `.certs/cacert.pem` if present.
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+They check beta, historical and parametric VaR, the rolling VaR and the Sharpe ratio against hand-computed cases and known properties (beta of a leveraged benchmark, VaR growing with confidence, both VaRs agreeing on normal data and diverging with fat tails), and that the rolling VaR never uses later returns. The tests run offline on synthetic data: they never download anything and never write into `outputs/` or `data/`.
 
 ## Risk metrics methodology
 
