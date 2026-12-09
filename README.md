@@ -92,24 +92,28 @@ They check beta, historical and parametric VaR, the rolling VaR and the Sharpe r
 | Sharpe Ratio | `(annualized return - rf) / annualized volatility` | Return earned per unit of risk taken |
 | Rolling VaR | Historical VaR recomputed every 60 sessions | How does estimated risk change over time? |
 
+## Correction (December 2026)
+
+`risk.annualized_return` measured the period as `len(series) / 252` years, but N daily observations contain only N − 1 daily returns, so the elapsed time was overstated by one session and every annualized return came out slightly low (exactly one year of +10% growth gave 9.96%). It now uses `(len(series) − 1) / 252`, and the test that pinned the bug passes as a normal test. On the same cached data (to 25 September 2026) the portfolio's annualized return moves from +26.85% to +26.89% and its Sharpe from 1.7321 to 1.7346. Project 20 reuses only the VaR functions of this module, so it is not affected. The table below is the corrected run on the cached data; the previously published table (+25.2%, Sharpe 1.63) came from an earlier run.
+
 ## Results
-_(over the last ~3 years of data, as of the run date)_
+_(about 3 years of data to 25 September 2026)_
 
 | Metric | Portfolio | Benchmark (IBEX 35) |
 |---|---|---|
-| Annualized return | +25.2% | +27.6% |
-| Annualized volatility | 15.5% | — |
-| Beta | 0.81 | 1.00 |
-| Sharpe Ratio | 1.63 | 1.82 |
+| Annualized return | +26.89% | +27.75% |
+| Annualized volatility | 15.50% | — |
+| Beta | 0.8042 | 1.00 |
+| Sharpe Ratio | 1.7346 | 1.8218 |
 | Historical VaR (95%) | 1.53% daily | — |
 | Parametric VaR (95%) | 1.51% daily | — |
 
 ## Key findings
 
-- The portfolio returned +25.2% annualized, slightly below the benchmark's +27.6% — consistent with its **beta of 0.81**: being less sensitive than the index, it captures somewhat less of the upside (and, symmetrically, would cushion more of the downside).
+- The portfolio returned +26.9% annualized, slightly below the benchmark's +27.8% — consistent with its **beta of 0.81**: being less sensitive than the index, it captures somewhat less of the upside (and, symmetrically, would cushion more of the downside).
 - The historical VaR (1.53%) and the parametric VaR (1.51%) are nearly identical, indicating that the portfolio's actual return distribution reasonably resembles a normal distribution over this period — this isn't always the case, and it's an assumption to verify, not take for granted.
 - The portfolio concentrates 50% of its weight in just two sectors (Technology and Consumer Cyclical), despite being "diversified" across 8 different holdings — a key point worth making in an interview: diversifying by number of assets is not the same as diversifying by actual sector exposure.
-- The portfolio's Sharpe Ratio (1.63) is lower than the benchmark's (1.82): over this specific period, the index delivered better risk-adjusted return than the active basket — an honest, unpolished result, consistent with the finding already observed in Momentum Backtest (consistently beating the market is hard).
+- The portfolio's Sharpe Ratio (1.73) is lower than the benchmark's (1.82): over this specific period, the index delivered better risk-adjusted return than the active basket — an honest, unpolished result, consistent with the finding already observed in Momentum Backtest (consistently beating the market is hard).
 
 ## Concepts to be able to explain in an interview
 

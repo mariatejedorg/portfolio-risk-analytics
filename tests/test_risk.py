@@ -142,13 +142,6 @@ def test_annualized_return_is_close_to_the_true_growth_rate():
     assert annualized_return(equity) == pytest.approx(0.07, abs=1e-3)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "annualized_return usa len(equity)/252 como número de años, pero N valores solo "
-        "contienen N-1 retornos. Mismo hallazgo H1 que en los proyectos 1 y 2."
-    ),
-)
 def test_annualized_return_is_exact_over_exactly_one_year():
     days = np.arange(TRADING_DAYS_PER_YEAR + 1)
     equity = pd.Series(100_000 * 1.10 ** (days / TRADING_DAYS_PER_YEAR))
